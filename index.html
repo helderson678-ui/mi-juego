@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culebrita BEAST</title>
+<meta name="description" content="Culebrita BEAST: el clasico juego de la serpiente.">
+<link rel="stylesheet" href="./css/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128013;</text></svg>">
+</head>
+<body>
+
+<div id="top">Abierto los s&aacute;bados de 12:00p.m a 7:00p.m</div>
+
+<div id="auth" class="card">
+  <h2>REGISTRO / ENTRADA</h2>
+  <label for="inNombre">Nombre</label>
+  <input id="inNombre" maxlength="12" autocomplete="off" placeholder="Tu nombre">
+  <label for="inClave">Contrase&ntilde;a</label>
+  <input id="inClave" type="password" maxlength="40" placeholder="Tu contrase&ntilde;a">
+  <div class="fila">
+    <button class="btn" id="btnEntrar">Entrar</button>
+    <button class="btn" id="btnCrear">Crear cuenta</button>
+  </div>
+  <p id="msgAuth" class="msg"></p>
+</div>
+
+<div id="lobby" class="card oculto">
+  <p class="saludo">Sesi&oacute;n: <span id="quien"></span> &middot; <a href="#" id="btnSalir">salir</a></p>
+  <button class="btn play" id="btnPlay">PLAY</button>
+  <h3>MEJORES PUNTAJES</h3>
+  <div class="top3">
+    <div class="slot"><div class="puesto">1&deg;</div><div class="tnombre">---</div><div class="tpuntos">0</div></div>
+    <div class="slot"><div class="puesto">2&deg;</div><div class="tnombre">---</div><div class="tpuntos">0</div></div>
+    <div class="slot"><div class="puesto">3&deg;</div><div class="tnombre">---</div><div class="tpuntos">0</div></div>
+  </div>
+  <p id="msgLobby" class="msg"></p>
+</div>
+
+<div id="juego" class="card oculto">
+  <div class="hud"><span>PUNTOS: <b id="puntos">0</b></span><span>ACUMULADO: <b id="total">0</b></span></div>
+  <div class="pantalla">
+    <canvas id="cv" width="320" height="320"></canvas>
+    <div class="marca">BEAST</div>
+  </div>
+  <div class="dpad">
+    <button class="flecha arriba" data-dir="arriba">&#9650;</button>
+    <button class="flecha izq" data-dir="izq">&#9664;</button>
+    <button class="flecha der" data-dir="der">&#9654;</button>
+    <button class="flecha abajo" data-dir="abajo">&#9660;</button>
+  </div>
+  <p id="estado" class="msg"></p>
+</div>
+
+<script src="./js/juego.js"></script>
+</body>
+</html>
